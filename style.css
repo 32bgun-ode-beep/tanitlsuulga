@@ -1,0 +1,577 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080909;
+    --panel: #141616;
+    --text: #f4f5f2;
+    --muted: #9a9f9b;
+    --green: #58d20a;
+    --line: #252a26;
+    --mono: "DM Mono", monospace;
+    --sans: "Inter", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: 76px;
+    padding: 0 max(7vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(12, 14, 13, .92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(16px);
+}
+
+.brand {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.brand span,
+.contact-copy h2 span {
+    color: var(--green);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(22px, 4vw, 60px);
+    height: 100%;
+}
+
+.nav-link {
+    color: #a7aca8;
+    font: 14px var(--mono);
+    transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--green);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    padding: 8px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    margin: 5px;
+    background: white;
+}
+
+.section {
+    width: min(1120px, 86%);
+    margin: 0 auto;
+}
+
+.hero {
+    min-height: calc(100vh - 76px);
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 50px;
+    position: relative;
+    padding-top: 70px;
+    padding-bottom: 110px;
+}
+
+.eyebrow,
+.panel-label {
+    color: var(--green);
+    font: 11px var(--mono);
+    letter-spacing: 2px;
+}
+
+.eyebrow-line {
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    margin: 0 10px 4px 0;
+    background: var(--green);
+}
+
+h1 {
+    margin: 22px 0;
+    font-size: clamp(48px, 7vw, 86px);
+    letter-spacing: -5px;
+    line-height: 1.05;
+}
+
+h1 span {
+    color: var(--green);
+}
+
+.hero-description,
+.section-intro {
+    max-width: 540px;
+    color: var(--muted);
+    font: 15px/1.9 var(--mono);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 28px;
+    padding: 18px 27px;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    background: var(--green);
+    color: #071000;
+    font: 500 13px var(--mono);
+    box-shadow: 0 10px 35px #58d20a25;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: transparent;
+    color: var(--green);
+    transform: translateY(-2px);
+}
+
+.portrait-wrap {
+    width: min(390px, 100%);
+    aspect-ratio: 1;
+    justify-self: center;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.portrait-ring {
+    position: absolute;
+    inset: 2%;
+    border: 1px solid #4c8d39;
+    border-radius: 50%;
+    transform: rotate(-18deg) scale(1.08);
+}
+
+.portrait-placeholder {
+    width: 88%;
+    height: 88%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #35463c, #18231d 65%, #101511);
+    border: 1px solid #344d3b;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.portrait-initials {
+    font-size: 100px;
+    font-weight: 800;
+    letter-spacing: -12px;
+    color: #e8eee8;
+}
+
+.portrait-initials span {
+    color: var(--green);
+}
+
+.portrait-caption {
+    color: #9ba99c;
+    font: 10px var(--mono);
+    letter-spacing: 3px;
+}
+
+.orbit {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--green);
+}
+
+.orbit-one {
+    top: 12%;
+    right: 13%;
+}
+
+.orbit-two {
+    bottom: 15%;
+    left: 2%;
+    width: 7px;
+    height: 7px;
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 32px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    color: #626963;
+    font: 10px var(--mono);
+    letter-spacing: 1.5px;
+}
+
+.content-section {
+    padding: 115px 0;
+    border-top: 1px solid var(--line);
+    height: 100vh;
+}
+
+.section-heading {
+    margin-bottom: 48px;
+}
+
+.section-heading h2,
+.contact-copy h2 {
+    margin: 15px 0;
+    font-size: clamp(38px, 5vw, 58px);
+    letter-spacing: -3px;
+}
+
+.section-heading h2 span {
+    color: var(--green);
+}
+
+.section-intro {
+    margin: 0;
+    font-size: 13px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.info-card {
+
+    padding: 28px;
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    transition: .25s;
+
+}
+
+.info-card:hover {
+    border-color: #4a9d2d;
+    transform: translateY(-5px);
+}
+
+.card-icon {
+    color: var(--green);
+    font-size: 30px;
+}
+
+.card-number {
+    position: absolute;
+    right: 26px;
+    top: 25px;
+    color: #59605a;
+    font: 11px var(--mono);
+}
+
+.info-card h3,
+.sport-item h3 {
+    margin: 28px 0 10px;
+    font-size: 20px;
+}
+
+.info-card p:last-child,
+.school-panel p:last-child,
+.sport-feature p:last-child,
+.sport-item p {
+    color: var(--muted);
+    font: 12px/1.8 var(--mono);
+}
+
+.school-section {
+    background: linear-gradient(90deg, transparent, #0c100d 50%, transparent);
+}
+
+.school-panel {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 35px;
+    align-items: center;
+    padding: 42px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+}
+
+.school-mark {
+    width: 120px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #477c32;
+    border-radius: 50%;
+    color: var(--green);
+    font-size: 48px;
+}
+
+.school-panel h3,
+.sport-feature h3 {
+    margin: 12px 0;
+    font-size: 27px;
+    letter-spacing: -1px;
+}
+
+.school-panel p:last-child {
+    max-width: 700px;
+}
+
+.sports-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.sport-feature {
+    padding: 35px;
+    min-height: 330px;
+    background: linear-gradient(145deg, #1b281c, #111513);
+    border: 1px solid #2d422d;
+}
+
+.sport-symbol {
+    color: var(--green);
+    font-size: 44px;
+}
+
+.sport-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sport-item {
+    display: flex;
+    gap: 22px;
+    padding: 18px 5px;
+    border-bottom: 1px solid var(--line);
+}
+
+.sport-item>span {
+    color: var(--green);
+    font: 12px var(--mono);
+    padding-top: 4px;
+}
+
+.sport-item h3 {
+    margin: 0 0 7px;
+    font-size: 17px;
+}
+
+.sport-item p {
+    margin: 0;
+}
+
+.contact-section {
+    padding: 110px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    border-top: 1px solid var(--line);
+}
+
+.contact-copy h2 {
+    font-size: clamp(48px, 7vw, 78px);
+}
+
+.contact-copy>p:last-child {
+    color: var(--muted);
+    font: 13px/1.8 var(--mono);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-form label {
+    margin: 13px 0 8px;
+    color: #c7ccc7;
+    font: 11px var(--mono);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    color: white;
+    background: #111412;
+    border: 1px solid #303731;
+    border-radius: 3px;
+    outline: none;
+    font: 12px var(--mono);
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--green);
+}
+
+.contact-form .button {
+    align-self: flex-start;
+}
+
+.form-note {
+    color: #747d75;
+    font: 10px/1.6 var(--mono);
+}
+
+.footer {
+    min-height: 95px;
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+}
+
+.footer p,
+.back-top {
+    color: #7c847d;
+    font: 10px var(--mono);
+}
+
+.back-top:hover {
+    color: var(--green);
+}
+
+@media(max-width:700px) {
+    .site-header {
+        height: 66px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        height: auto;
+        padding: 20px 7%;
+        background: #111412;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .hero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        padding-top: 75px;
+        padding-bottom: 100px;
+        gap: 45px;
+    }
+
+    .hero-copy {
+        order: 1;
+    }
+
+    .portrait-wrap {
+        order: 0;
+        width: min(280px, 75vw);
+    }
+
+    .hero-footer {
+        font-size: 8px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-card {
+        min-height: 210px;
+    }
+
+    .content-section {
+        padding: 80px 0;
+    }
+
+    .school-panel {
+        grid-template-columns: 1fr;
+        padding: 28px;
+    }
+
+    .school-mark {
+        width: 85px;
+        height: 85px;
+        font-size: 34px;
+    }
+
+    .sports-layout,
+    .contact-section {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .sport-feature {
+        min-height: 280px;
+    }
+
+    .footer {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .footer p {
+        order: 3;
+        width: 100%;
+        margin: 0;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
